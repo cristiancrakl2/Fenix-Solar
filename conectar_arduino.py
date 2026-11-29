@@ -6,7 +6,7 @@ import time
 
 PUERTO = "COM9"
 BAUDIOS = 9600
-URL = "http://127.0.0.1:8000/api/mediciones"
+URL = "https://fenix-solar-production-16ec7e37.up.railway.app/api/mediciones"
 SENSORES = (
     "temperatura",
     "humedad",
@@ -96,4 +96,4 @@ except KeyboardInterrupt:
 finally:
     if "arduino" in locals() and arduino.is_open:
         arduino.close()
-        print("Puerto COM8 cerrado.")
+        print(f"Puerto {PUERTO} cerrado.")

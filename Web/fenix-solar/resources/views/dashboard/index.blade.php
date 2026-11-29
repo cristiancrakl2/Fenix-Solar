@@ -7,8 +7,8 @@
     <div
         class="dashboard-root"
         data-dashboard-root
-        data-summary-url="{{ route('dashboard.summary', ['device_id' => $deviceId]) }}"
-        data-chart-url="{{ route('dashboard.chart') }}"
+        data-summary-url="{{ route('dashboard.summary', ['device_id' => $deviceId], false) }}"
+        data-chart-url="{{ route('dashboard.chart', [], false) }}"
         data-device-id="{{ $deviceId }}"
         data-refresh-interval="{{ $settings['refresh_interval'] }}"
     >

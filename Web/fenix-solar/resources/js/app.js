@@ -61,7 +61,7 @@ if (dashboard) {
     ];
 
     const getJson = async (url) => {
-        const response = await fetch(url, { headers: { Accept: 'application/json' } });
+        const response = await fetch(url, { cache: 'no-store', headers: { Accept: 'application/json' } });
 
         if (!response.ok) {
             throw new Error(`La consulta respondió HTTP ${response.status}`);
@@ -160,4 +160,31 @@ if (dashboard) {
     dashboard.querySelector('[data-apply-range]').addEventListener('click', refresh);
     refresh();
     window.setInterval(refresh, Math.max(5, Number(dashboard.dataset.refreshInterval) || 10) * 1000);
+}
+
+let measurementsTable = document.querySelector('[data-measurements-table]');
+
+if (measurementsTable) {
+    const refreshMeasurements = async () => {
+        try {
+            if (document.hidden || measurementsTable.contains(document.activeElement)) return;
+
+            const response = await fetch(window.location.href, { cache: 'no-store' });
+            if (!response.ok || response.redirected) return;
+
+            const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const updatedTable = page.querySelector('[data-measurements-table]');
+            if (updatedTable && !measurementsTable.contains(document.activeElement)
+                && !measurementsTable.isEqualNode(updatedTable)) {
+                measurementsTable.replaceWith(updatedTable);
+                measurementsTable = updatedTable;
+            }
+        } catch (error) {
+            console.error('No fue posible actualizar las mediciones:', error);
+        } finally {
+            window.setTimeout(refreshMeasurements, 10_000);
+        }
+    };
+
+    window.setTimeout(refreshMeasurements, 10_000);
 }
