@@ -96,6 +96,8 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
             'search_path' => '"fenix-solar"',
+            // Laravel sends date bindings without an offset.
+            'timezone' => env('APP_TIMEZONE', 'America/Bogota'),
             'sslmode' => env('DB_SSLMODE', 'prefer'),
         ],
 

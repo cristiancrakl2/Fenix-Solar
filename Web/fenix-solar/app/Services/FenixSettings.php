@@ -13,7 +13,7 @@ class FenixSettings
         'temp_critical' => 40,
         'humidity_min' => 20,
         'humidity_max' => 80,
-        'refresh_interval' => 10,
+        'refresh_interval' => 3,
     ];
 
     public function all(): array

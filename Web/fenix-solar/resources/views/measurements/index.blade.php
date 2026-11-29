@@ -17,7 +17,7 @@
         <label>Dirección<select name="direction"><option value="desc" @selected(request('direction', 'desc') === 'desc')>Descendente</option><option value="asc" @selected(request('direction') === 'asc')>Ascendente</option></select></label>
         <button class="button primary" type="submit">Filtrar</button>
     </form>
-    <div class="panel table-panel" data-measurements-table>
+    <div class="panel table-panel" data-live-table>
         <div class="table-responsive">
             <table>
                 <thead><tr><th>ID</th><th>Dispositivo</th><th>Temperatura</th><th>Humedad</th><th>MQ-4 analógico</th><th>Gas</th><th>IR analógico</th><th>Posible fuego</th><th>Origen</th><th>Fecha y hora</th></tr></thead>

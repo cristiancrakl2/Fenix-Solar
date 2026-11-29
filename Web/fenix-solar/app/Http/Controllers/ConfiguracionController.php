@@ -22,7 +22,7 @@ class ConfiguracionController extends Controller
             'temp_critical' => ['required', 'numeric', 'between:-50,150', 'gt:temp_warning'],
             'humidity_min' => ['required', 'numeric', 'between:0,100'],
             'humidity_max' => ['required', 'numeric', 'between:0,100', 'gt:humidity_min'],
-            'refresh_interval' => ['required', 'integer', 'between:5,300'],
+            'refresh_interval' => ['required', 'integer', 'between:3,300'],
         ]);
 
         $settings->update($data);

@@ -18,7 +18,7 @@
         <div class="form-grid three-columns">
             <label>Humedad mínima<input type="number" step="0.1" min="0" max="100" name="humidity_min" value="{{ old('humidity_min', $settings['humidity_min']) }}" required></label>
             <label>Humedad máxima<input type="number" step="0.1" min="0" max="100" name="humidity_max" value="{{ old('humidity_max', $settings['humidity_max']) }}" required></label>
-            <label>Actualización automática (segundos)<input type="number" min="5" max="300" name="refresh_interval" value="{{ old('refresh_interval', $settings['refresh_interval']) }}" required></label>
+            <label>Actualización automática (segundos)<input type="number" min="3" max="300" name="refresh_interval" value="{{ old('refresh_interval', $settings['refresh_interval']) }}" required></label>
         </div>
         <div class="settings-actions"><span class="muted">La configuración se aplicará a las próximas mediciones.</span><button class="button primary" type="submit">Guardar configuración</button></div>
     </form>

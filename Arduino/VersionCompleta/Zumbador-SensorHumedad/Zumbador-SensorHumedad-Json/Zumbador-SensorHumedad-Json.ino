@@ -10,6 +10,8 @@
 #define FUEGO_DO 5
 
 DHT dht(DHTPIN, DHTTYPE);
+const unsigned long INTERVALO_LECTURA_MS = 3000;
+unsigned long ultimaLecturaMs = 0;
 
 void setup() {
   Serial.begin(9600);
@@ -21,7 +23,11 @@ void setup() {
 }
 
 void loop() {
-  delay(2000);
+  const unsigned long ahora = millis();
+  if (ahora - ultimaLecturaMs < INTERVALO_LECTURA_MS) {
+    return;
+  }
+  ultimaLecturaMs = ahora;
 
   float temperatura = dht.readTemperature();
   float humedad = dht.readHumidity();

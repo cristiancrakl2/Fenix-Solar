@@ -1,6 +1,8 @@
 import './bootstrap';
 import Chart from 'chart.js/auto';
 
+const refreshIntervalMs = 3_000;
+
 const clock = document.querySelector('[data-clock]');
 const updateClock = () => {
     if (clock) {
@@ -159,32 +161,33 @@ if (dashboard) {
     });
     dashboard.querySelector('[data-apply-range]').addEventListener('click', refresh);
     refresh();
-    window.setInterval(refresh, Math.max(5, Number(dashboard.dataset.refreshInterval) || 10) * 1000);
+    window.setInterval(refresh, Math.max(refreshIntervalMs, Number(dashboard.dataset.refreshInterval) * 1000 || refreshIntervalMs));
 }
 
-let measurementsTable = document.querySelector('[data-measurements-table]');
+const liveTableSelector = '[data-live-table]';
+let liveTable = document.querySelector(liveTableSelector);
 
-if (measurementsTable) {
-    const refreshMeasurements = async () => {
+if (liveTable) {
+    const refreshTable = async () => {
         try {
-            if (document.hidden || measurementsTable.contains(document.activeElement)) return;
+            if (document.hidden || liveTable.contains(document.activeElement)) return;
 
             const response = await fetch(window.location.href, { cache: 'no-store' });
             if (!response.ok || response.redirected) return;
 
             const page = new DOMParser().parseFromString(await response.text(), 'text/html');
-            const updatedTable = page.querySelector('[data-measurements-table]');
-            if (updatedTable && !measurementsTable.contains(document.activeElement)
-                && !measurementsTable.isEqualNode(updatedTable)) {
-                measurementsTable.replaceWith(updatedTable);
-                measurementsTable = updatedTable;
+            const updatedTable = page.querySelector(liveTableSelector);
+            if (updatedTable && !liveTable.contains(document.activeElement)
+                && !liveTable.isEqualNode(updatedTable)) {
+                liveTable.replaceWith(updatedTable);
+                liveTable = updatedTable;
             }
         } catch (error) {
-            console.error('No fue posible actualizar las mediciones:', error);
+            console.error('No fue posible actualizar la tabla:', error);
         } finally {
-            window.setTimeout(refreshMeasurements, 10_000);
+            window.setTimeout(refreshTable, refreshIntervalMs);
         }
     };
 
-    window.setTimeout(refreshMeasurements, 10_000);
+    window.setTimeout(refreshTable, refreshIntervalMs);
 }
