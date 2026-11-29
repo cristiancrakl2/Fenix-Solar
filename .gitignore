@@ -1,0 +1,60 @@
+# Python
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Laravel and PHP
+.phpunit.cache/
+.phpunit.result.cache
+.phpactor.json
+vendor/
+node_modules/
+public/build/
+public/hot/
+public/storage/
+storage/*.key
+storage/pail/
+bootstrap/cache/*
+!bootstrap/cache/.gitignore
+database/*.sqlite
+database/*.sqlite-*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+/auth.json
+
+# Laravel IDE and tooling
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+Homestead.json
+Homestead.yaml
+
+# Laravel runtime files
+/storage/logs/*
+!/storage/logs/.gitignore
+/storage/framework/cache/*
+!/storage/framework/cache/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/framework/testing/*
+!/storage/framework/testing/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+
+# Logs and caches
+*.log
+.DS_Store
+Thumbs.db
